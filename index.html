@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Cap sur 2037</title>
+<meta name="description" content="Le jeu des couples qui se projettent : chacun répond de son côté, puis tout se révèle.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#062f3a);--ink:light-dark(#073642,#eefafa);--soft:light-dark(#dff5f3,#0b4452);--line:light-dark(#0f7f8c,#56c3c6);--sea:#0b7285;--hot:#ff5a4e;--sun:#ffd23f;--mute:light-dark(#3d5f68,#b4d5d8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(38px,9vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800}
+h2{font-size:28px;line-height:1.12;margin:0 0 10px;font-weight:800}h3{font-size:19px;margin:0 0 6px;line-height:1.25}p{margin:0 0 14px}
+main{max-width:680px;margin:auto;padding:24px 20px 56px}svg{display:block;width:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:48px;border-radius:12px;border:2px solid var(--line);background:none;padding:8px 16px;cursor:pointer;font-weight:500}
+button.go{background:var(--hot);border-color:var(--hot);color:#2b0603;font-weight:700;width:100%;font-size:18px}
+button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+input:not([type=checkbox]),textarea{width:100%;font-size:17px;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+label{display:block;font-weight:500;margin-bottom:14px}label>input:not([type=checkbox]),label>textarea{margin-top:5px;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.small{font-size:15px;color:var(--mute)}
+.nav{display:flex;gap:10px;margin-top:24px}.nav .go{flex:1}
+.bar{height:8px;background:var(--soft);border-radius:4px;margin-bottom:28px}.bar i{display:block;height:100%;background:var(--hot);border-radius:4px}
+.ends{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:22px 0 14px;font-weight:700;line-height:1.3}.ends :last-child{text-align:right}
+.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.dots button{height:58px;padding:0;border-radius:29px}
+.chk{display:flex;gap:12px;align-items:center;min-height:48px;margin:18px 0 0}.chk input{width:24px;height:24px;accent-color:var(--hot);flex:none}
+.row{padding:14px 0;border-bottom:1px solid var(--soft)}.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.opts button{min-height:44px;padding:6px 12px;font-size:15px}
+.tok{display:grid;grid-template-columns:1fr 48px 30px 48px;gap:8px;align-items:center;text-align:center;font-weight:500}.tok>:first-child{text-align:left}.tok button{padding:0;font-size:22px}
+.score{font-size:72px;font-weight:800;line-height:1}
+section{margin-top:44px}.track{position:relative;height:28px;margin:10px 13px}.track:before{content:"";position:absolute;inset:12px -13px;background:var(--soft);border-radius:3px}
+.pin{position:absolute;width:28px;height:28px;margin-left:-14px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700}
+.a{background:var(--hot);color:#2b0603}.b{background:var(--sun);color:#3a2b00}
+.lab{display:flex;justify-content:space-between;gap:24px;font-size:14px;color:var(--mute);line-height:1.3}.lab :last-child{text-align:right}
+.hb{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:center;margin-top:5px;font-size:15px}.hb i{display:block;height:14px;border-radius:7px;min-width:3px}
+.ask{background:var(--soft);border-radius:14px;padding:16px;margin-bottom:12px}.ask p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ch{display:grid;gap:10px;margin:20px 0}.ch button{text-align:left;min-height:54px;padding:12px 16px;line-height:1.3}
+.duel{grid-template-columns:1fr 1fr}.duel button{min-height:130px;text-align:center;font-weight:700;font-size:19px}
+.tag{display:inline-block;background:var(--sun);color:#3a2b00;font-weight:700;border-radius:20px;padding:3px 14px;font-size:15px;margin-bottom:14px}
+.ans{display:grid;grid-template-columns:30px 1fr;gap:10px;margin-top:8px;align-items:start}.ans .pin{position:static;margin:0}.ans span:last-child{overflow-wrap:anywhere;white-space:pre-line}
+a.go,.lk{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font-weight:700;text-decoration:none;margin-top:10px;width:100%}a.lk{border:2px solid var(--line);color:inherit}
+.back{background:var(--sun);color:#3a2b00;border-radius:14px;padding:18px;margin-bottom:28px}.back button{border-color:#3a2b00}.back .go{border-color:var(--hot)}.back a.lk{border-color:#3a2b00}
+</style></head><body>
+<div id="sky"></div><main id="app"></main>
+<script>
+{
+// Pour modifier le jeu : changez les questions ci-dessous.
+// q question, c choix, o:1 choix classés du plus au moins, w:1 choix inversés moi/toi, x:1 deviner l'autre,
+// k:1 case "non négociable", u:1 hors score, d:1 duel, t:1 réponse écrite, r question de débrief
+const Q=[
+{m:"À chaud",q:"On apprend demain qu'on attend un enfant. Ta première réaction ?",c:["Je saute de joie","Je panique, puis je souris","On en parle très sérieusement","Ce n'est pas du tout le moment"],o:1,x:1,r:"Si ça arrivait vraiment cette année, que ferait-on concrètement dans le premier mois ?"},
+{m:"À chaud",q:"« On me propose un poste très bien payé à l'autre bout du monde. » Tu me réponds quoi ?",c:["Vas-y, je te suis","Vas-y, on gère la distance","On négocie avant de décider","J'aimerais que tu refuses"],o:1,x:1,r:"Quel salaire, quelle durée et quel endroit rendraient ce départ acceptable pour nous deux ?"},
+{m:"À chaud",q:"Je gagne deux fois plus que toi. Honnêtement, ça te fait quoi ?",c:["De la fierté, rien d'autre","Ça me motive","Ça me gêne un peu","Ça me poserait un vrai problème"],o:1,r:"Est-ce que celui qui gagne le plus décide plus ?"},
+{m:"À chaud",q:"« Je mets toutes mes économies dans mon projet. » Ta réaction ?",c:["Fonce","Fonce, mais garde un filet","Montre-moi les chiffres d'abord","Non, c'est trop risqué"],o:1,r:"Quelle somme peut-on risquer sans que l'autre dorme mal ?"},
+{m:"À chaud",q:"Ta famille est contre un de nos grands choix. Tu fais quoi ?",c:["On suit notre choix","J'essaie de la convaincre","Je remets le choix en question","Je me range à son avis"],o:1,r:"Jusqu'où nos familles ont-elles leur mot à dire ?"},
+{m:"À chaud",q:"Dans un an, on est toujours à distance. Tu te dis quoi ?",c:["Ça me va","Ça va s'il y a une date de fin","Ça commence à être long","Je ne tiendrai pas"],o:1,x:1,k:1,r:"Quelle est notre date de fin pour la distance ?"},
+{m:"Nous deux",q:"Dans cinq ans, tu te vois vivre où ?",c:["Aux Antilles","En France hexagonale","À l'étranger","Entre deux endroits"],x:1,k:1,r:"Qu'est-ce qui te ferait partir, et qu'est-ce qui te ferait revenir ?"},
+{m:"Nous deux",q:"Pour se rejoindre, qui bouge ?",c:["Moi","Toi","Nous deux, vers un nouvel endroit","Celui qui a le moins à perdre"],w:1,r:"Que perdrait celui qui bouge, et comment l'autre peut-il compenser ?"},
+{m:"Nous deux",q:"On emménage ensemble quand ?",c:["Dès que possible","Dans l'année","Dans 2 ou 3 ans","Plus tard que ça"],o:1,r:"Qu'est-ce qui doit être réglé avant de vivre ensemble ?"},
+{m:"Nous deux",q:"Que penses-tu du mariage ?",c:["J'en ai très envie","Oui, le moment venu","Pas indispensable","Ce n'est pas pour moi"],o:1,x:1,k:1,r:"Qu'est-ce que le mariage changerait, ou pas, entre nous ?"},
+{m:"Nous deux",q:"L'âge idéal pour se marier, selon toi ?",c:["Avant 25 ans","25 à 27 ans","28 à 30 ans","31 à 35 ans","Après 35 ans","Il n'y en a pas"],u:1},
+{m:"Nous deux",q:"Et nous, on se marierait quand à peu près ?",c:["D'ici 2 ans","Dans 3 à 5 ans","Dans 6 à 10 ans","Je ne me projette pas là-dessus"],o:1,r:"Que faut-il avoir vécu ensemble avant de se dire oui ?"},
+{m:"Nous deux",q:"Tu veux combien d'enfants ?",c:["Aucun","Un","Deux","Trois","Quatre ou plus"],o:1,x:1,k:1,r:"Ce nombre est-il une envie, une évidence ou une pression ?"},
+{m:"Nous deux",q:"Le premier enfant, tu le vois quand ?",c:["D'ici 2 ans","Dans 3 à 5 ans","Dans 6 à 10 ans","Jamais"],o:1,k:1,r:"Que veux-tu avoir accompli avant d'avoir un enfant ?"},
+{m:"Nous deux",q:"Un bébé arrive. Qui lève le pied au travail ?",c:["Moi","Toi","Nous deux, à parts égales","Personne, on fait garder"],w:1,x:1,r:"Comment protège-t-on la carrière de celui ou celle qui ralentit ?"},
+{m:"Argent et ambition",q:"À la fin de tes études, ou dans deux ans, tu espères faire quoi comme poste ?",t:1},
+{m:"Argent et ambition",q:"Et tu espères toucher combien par mois, en net ?",c:["Moins de 2 000 €","2 000 à 2 500 €","2 500 à 3 500 €","3 500 à 5 000 €","Plus de 5 000 €"],u:1,x:1},
+{m:"Argent et ambition",q:"Quand on vivra ensemble, on fait comment pour l'argent ?",c:["Tout en commun","Un compte commun, plus chacun le sien","Moitié-moitié, comptes séparés","Chacun paie selon ses revenus"],k:1,r:"Concrètement, qui paie quoi le premier mois ?"},
+{m:"Argent et ambition",q:"Un achat sans m'en parler, c'est OK jusqu'à combien ?",c:["Rien, on se dit tout","100 €","500 €","1 000 €","Sans limite, c'est ton argent"],o:1,r:"À partir de quel montant veut-on décider à deux ?"},
+{m:"Argent et ambition",q:"Le plus dur à accepter chez l'autre ?",c:["Qu'il ou elle travaille tout le temps","Un manque d'ambition","Des dépenses incontrôlées","Des secrets sur l'argent"],u:1,x:1},
+{m:"Argent et ambition",q:"Tes trois objectifs pour l'année prochaine ?",t:1},
+{m:"Duels",q:"Choisis vite.",c:["Un grand mariage","Une fête en petit comité"],d:1},
+{m:"Duels",q:"Choisis vite.",c:["Plus d'argent","Plus de temps"],d:1,x:1},
+{m:"Duels",q:"Noël, on le passe où ?",c:["Dans ma famille","Dans la tienne"],d:1,w:1,r:"Comment se partage-t-on les fêtes sans que quelqu'un se sente lésé ?"},
+{m:"Duels",q:"Quand quelque chose ne va pas.",c:["On en parle tout de suite","On attend d'être calmes"],d:1,x:1,r:"Quand on se dispute, de quoi as-tu besoin dans la première heure ?"},
+{m:"Duels",q:"Pour les vacances.",c:["Sac à dos et aventure","Plage et zéro programme"],d:1},
+{m:"Duels",q:"Une vérité qui va me blesser.",c:["Tu me la dis","Tu la gardes pour toi"],d:1,x:1,r:"Y a-t-il des choses que tu préférerais ne pas savoir ?"},
+{m:"Cartes sur table",q:"Le voyage que tu veux absolument qu'on fasse ?",t:1},
+{m:"Cartes sur table",q:"Qu'est-ce qui pourrait vraiment nous séparer ?",t:1},
+{m:"Cartes sur table",q:"Une chose dont tu as besoin et que tu ne me dis pas assez ?",t:1},
+{m:"Cartes sur table",q:"Nous en 2037, en une phrase ?",t:1}
+],
+D=[["cap","En 2037, on aimerait pouvoir dire que…"],["oui","Ce qu'on est prêts à faire pour y arriver"],["non","Ce qu'on ne sacrifiera pas"],["mois","Notre premier pas dans les 3 prochains mois"],["date","Notre prochaine réunion vision"]],
+K="cap2037-v2",N=Q.length,app=document.getElementById("app"),sky=document.getElementById("sky");
+const PITCH="J'ai répondu à un petit jeu sur nos dix prochaines années. Réponds de ton côté (10 minutes), et nos réponses s'affichent côte à côte à la fin : ";
+const fresh=()=>({s:0,i:0,me:{id:Math.random().toString(36).slice(2,9),n:"",a:[],g:[],k:[]},you:null,d:{}});
+let S=fresh(),msg="",last="";
+const esc=x=>String(x).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},
+nm=P=>P.n.trim()||"Ton autre moitié",ini=P=>esc(nm(P)[0].toUpperCase());
+const boat=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M-2-70V0" stroke="#073642" stroke-width="3"/><path d="M2-70Q40-34 36-8H2Z" fill="${c}"/><path d="M-6-60Q-28-30-26-8H-6Z" fill="#fff"/><path d="M-36 0H42Q34 20 18 20H-20Q-32 18-36 0Z" fill="#073642"/><path d="M-36 0H42L40 5H-34Z" fill="#fff"/></g>`;
+const scene=gap=>`<svg viewBox="0 0 700 330" preserveAspectRatio="xMidYMid slice" style="height:clamp(230px,40vw,340px)" role="img" aria-label="Deux voiliers en route vers une île"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#ff8a5c"/><stop offset="1" stop-color="#ffd98a"/></linearGradient><linearGradient id="w" x2="0" y2="1"><stop stop-color="#22a6a8"/><stop offset="1" stop-color="#0b7285"/></linearGradient></defs><path fill="url(#g)" d="M0 0H700V180H0Z"/><circle cx="350" cy="142" r="62" fill="#fff0b8"/><path d="M180 180Q250 142 300 118Q345 66 385 112Q440 146 520 180Z" fill="#0e5a5f"/><path d="M362 91Q374 96 385 112Q440 146 520 180H420Q400 130 362 91Z" fill="#0a464d"/><path d="M0 178H700V330H0Z" fill="url(#w)"/><path d="M322 186H378L402 206H296ZM290 216H412L430 228H272Z" fill="#ffe9a8" opacity=".6"/><path d="M0 262Q90 246 180 262T360 262T540 262T700 262V330H0Z" fill="#0a6375"/>${boat(350-gap,250,"#ff5a4e")}${boat(350+gap,262,"#ffd23f")}<path d="M0 296Q80 280 170 296T350 296T530 296T700 296V330H0Z" fill="#084f60"/></svg>`;
+
+// Le code contient les réponses, encodées (pas chiffrées). Il voyage après le # du lien et n'est pas envoyé à l'hébergeur.
+const enc=P=>{let b="";for(const c of new TextEncoder().encode(JSON.stringify([1,P.id,P.n,Q.map((_,i)=>P.a[i]??null),Q.map((_,i)=>P.g[i]??null),Q.map((_,i)=>P.k[i]?1:0)])))b+=String.fromCharCode(c);return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const dec=t=>{try{t=t.trim().replace(/^[\s\S]*#r=/,"").split(/\s/)[0];const j=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));
+ if(j[0]!==1)return null;const idx=(v,i)=>Number.isInteger(v)&&v>=0&&v<Q[i].c.length;
+ if(!Q.every((q,i)=>q.t?typeof j[3][i]=="string":idx(j[3][i],i)))return null;
+ return{id:String(j[1]),n:String(j[2]).slice(0,18),a:Q.map((q,i)=>q.t?j[3][i].slice(0,220):j[3][i]),g:Q.map((q,i)=>q.x&&idx(j[4][i],i)?j[4][i]:null),k:Q.map((_,i)=>!!j[5][i])}}catch(e){return null}};
+const take=t=>{const P=dec(t);if(!P)msg="Ce lien est incomplet ou abîmé. Demande à le recevoir à nouveau.";
+ else if(P.id==S.me.id)msg="C'est ton propre lien. Il faut celui de l'autre.";
+ else{S.you=P;msg="";if(S.s==2)S.s=3}};
+const link=()=>location.href.split("#")[0]+"#r="+enc(S.me);
+// Choix "moi/toi" : mon "Moi" correspond à ton "Toi".
+const flip=(q,v)=>q.w&&v<2?1-v:v;
+const fit=i=>{const q=Q[i],a=S.me.a[i],b=flip(q,S.you.a[i]);if(q.t||q.u)return null;return a==b?1:q.o&&Math.abs(a-b)==1?.5:0};
+function calc(){const r=Q.map((q,i)=>({i,v:fit(i),n:!!(q.k&&(S.me.k[i]||S.you.k[i]))})).filter(x=>x.v!==null);return{r,pc:Math.round(100*r.reduce((s,x)=>s+x.v,0)/r.length)}}
+const btn=(k,sel)=>(c,v)=>`<button id="${k}${v}" data-a="${k}" data-v="${v}" aria-pressed="${sel===v}">${c}</button>`;
+function turn(){
+ const i=S.i,q=Q[i],P=S.me,ok=q.t?!!(P.a[i]||"").trim():P.a[i]!=null&&(!q.x||P.g[i]!=null);
+ let h=`<p class="small">Question ${i+1} sur ${N}</p><div class="bar"><i style="width:${(i+1)/N*100}%"></i></div><span class="tag">${q.m}</span><h2>${q.q}</h2>`;
+ h+=q.t?`<label>Ta réponse<textarea id="txt" rows="4" maxlength="220">${esc(P.a[i]||"")}</textarea></label>`:`<div class="ch${q.d?" duel":""}">${q.c.map(btn("a",P.a[i])).join("")}</div>`;
+ if(q.x&&P.a[i]!=null)h+=`<h3 style="margin-top:26px">Et l'autre, tu paries sur quelle réponse ?</h3>${q.w?'<p class="small">« Moi » veut dire l\'autre, « Toi » veut dire toi.</p>':""}<div class="opts" id="bet">${q.c.map(btn("g",P.g[i])).join("")}</div>`;
+ if(q.k)h+=`<label class="chk"><input type="checkbox" id="nn" ${P.k[i]?"checked":""}>Non négociable pour moi</label>`;
+ return h+`<div class="nav">${i?'<button data-a="back">Retour</button>':""}<button class="go" id="next" data-a="next" ${ok?"":"disabled"}>${i==N-1?"J'ai fini":"Suivant"}</button></div>`}
+const sendBox=()=>`<button class="go" data-a="share">Envoyer mon lien</button><a class="lk" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(PITCH+link())}">Envoyer par WhatsApp</a>`;
+const paste=()=>`<label>Lien reçu<textarea id="rcv" rows="3" placeholder="Colle ici le lien de l'autre"></textarea></label><button data-a="take" style="width:100%">Révéler nos réponses</button>`;
+const err=()=>msg?`<p role="status" class="ask"><b>${msg}</b></p>`:"";
+const say=(P,i)=>{const q=Q[i];return q.t?esc(P.a[i]):q.c[P.a[i]]+(q.k&&P.k[i]?" <b>(non négociable)</b>":"")};
+const both=i=>`<div class="row"><h3>${Q[i].d&&Q[i].q=="Choisis vite."?Q[i].c.join(" ou ")+" ?":Q[i].q}</h3>${[S.me,S.you].map((P,k)=>`<div class="ans"><span class="pin ${"ab"[k]}">${ini(P)}</span><span>${say(P,i)}</span></div>`).join("")}</div>`;
+function result(){
+ const {r,pc}=calc(),A=S.me,B=S.you,hot=r.filter(x=>x.v==0||(x.v<1&&x.n)).sort((a,b)=>(b.n-a.n)||(a.v-b.v)),mid=r.filter(x=>x.v==.5&&!x.n),good=r.filter(x=>x.v==1);
+ const xs=Q.map((q,i)=>q.x?i:-1).filter(i=>i>=0),tele=(P,O)=>xs.filter(i=>P.g[i]===O.a[i]).length;
+ const sec=(t,p,l)=>l.length?`<section><h2>${t}</h2><p>${p}</p>${l.map(both).join("")}</section>`:"";
+ const asks=[...hot,...mid,...good].filter(x=>Q[x.i].r).slice(0,6),miss=xs.filter(i=>A.g[i]!==B.a[i]);
+ return`<div class="back"><h3>${esc(nm(B))} n'a pas encore ton lien ?</h3><p>Envoie-le pour que vous voyiez tous les deux ce résultat.</p>${sendBox()}</div>
+ <h1>${esc(nm(A))} et ${esc(nm(B))}</h1><div class="score">${pc} %</div><p><b>${pc>=75?"Vos bateaux suivent presque la même route.":pc>=50?"Le même horizon, avec quelques réglages de cap.":"Deux routes assez différentes : la discussion va être riche."}</b></p><p class="small">Ce score compare vos réponses du jour. C'est un jeu : il ne mesure ni votre amour ni vos chances de durer. Un seul désaccord non négociable peut compter plus que tout le reste.</p>`
+ +sec("Ça va discuter","Réponses opposées, ou sujet non négociable pour l'un de vous.",hot.map(x=>x.i))+sec("Presque d'accord","Un petit écart à éclaircir.",mid.map(x=>x.i))+sec("Même longueur d'onde","Exactement la même réponse.",good.map(x=>x.i))
+ +`<section><h2>Qui connaît le mieux l'autre ?</h2>${[[A,B],[B,A]].map(([P,O],k)=>`<div class="row"><h3>${esc(nm(P))} : ${tele(P,O)} paris gagnés sur ${xs.length}</h3><div class="bar" style="margin:0"><i class="${"ab"[k]}" style="width:${tele(P,O)/xs.length*100}%"></i></div></div>`).join("")}${miss.length?`<h3 style="margin-top:22px">Tes paris perdus</h3>${miss.map(i=>`<div class="row"><b>${Q[i].q}</b><br>Tu pariais « ${Q[i].c[A.g[i]]} », c'était « ${Q[i].c[B.a[i]]} ».</div>`).join("")}`:""}</section>`
+ +sec("Sans bonne réponse","À lire ensemble, juste pour se connaître.",Q.map((q,i)=>q.u?i:-1).filter(i=>i>=0))+sec("Vos mots à vous","Lisez-les à voix haute, chacun la réponse de l'autre.",Q.map((q,i)=>q.t?i:-1).filter(i=>i>=0))
+ +`<section><h2>Le débrief</h2><p>En appel, une question à la fois. L'un parle deux minutes, l'autre reformule avant de répondre.</p>${asks.map(x=>`<div class="ask"><h3>${Q[x.i].r}</h3></div>`).join("")}</section>
+ <section><h2>Votre cap commun</h2><p>L'un de vous remplit pendant l'appel, puis envoie le bilan à l'autre.</p>${D.map(([k,l])=>`<label>${l}<textarea id="d-${k}" data-d="${k}" rows="2">${esc(S.d[k]||"")}</textarea></label>`).join("")}<button class="go" data-a="copy">Copier notre bilan</button><div id="rs" style="margin-top:14px"><button data-a="ask">Recommencer à zéro</button></div></section>`}
+function draw(){
+ const s=S.s,Y=S.you;sky.innerHTML=s==0||s==2?scene(170):s==3?scene(60+(100-calc().pc)*2.1):"";
+ app.innerHTML=s==0?`${err()}<h1>Cap sur 2037</h1><p>${Y?`<b>${esc(nm(Y))} a déjà répondu.</b> À ton tour : tu verras ses réponses à la fin.`:"Chacun répond de son côté, sur son téléphone. Ensuite vous échangez vos liens et tout se révèle."} ${N} questions, une dizaine de minutes. Réponds vite et sans tricher.</p><label>Ton prénom<input id="nom" maxlength="18" autocomplete="off" value="${esc(S.me.n)}"></label><button class="go" data-a="start">Commencer</button><details style="margin-top:28px"><summary style="min-height:44px;cursor:pointer;font-weight:500">J'ai déjà joué ailleurs</summary><label style="margin-top:10px">Ton propre lien<textarea id="own" rows="3" placeholder="Colle le lien que tu avais copié à la fin"></textarea></label><button data-a="mine" style="width:100%">Retrouver mes réponses</button></details>`
+ :s==1?turn():s==2?`${err()}<h1>C'est dans la boîte</h1><p>Envoie ton lien. Quand l'autre aura fini, tu recevras le sien : ouvre-le dans ce même navigateur et tout s'affiche.</p>${sendBox()}<section><h2>Tu as reçu son lien ?</h2>${paste()}</section><p class="small" style="margin-top:20px">Ton lien contient tes réponses. Ne l'envoie qu'à la bonne personne.</p>`:result();
+ const w=s+"-"+S.i;if(w!=last){scrollTo(0,0);last=w}save()}
+const copy=(t,b,ok)=>{const no=()=>b.textContent="Copie impossible, fais une capture";try{navigator.clipboard.writeText(t).then(()=>b.textContent=ok,no)}catch(e){no()}};
+app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=+b.dataset.v,P=S.me,id=b.id;
+ if(a=="share"){const u=link();if(navigator.share)navigator.share({title:"Cap sur 2037",text:PITCH,url:u}).catch(x=>{if(x.name!="AbortError")copy(u,b,"Lien copié")});else copy(u,b,"Lien copié");return}
+ if(a=="copy"){const {r,pc}=calc();copy(`Cap sur 2037 : ${nm(S.me)} et ${nm(S.you)}\nAccord : ${pc} %\nÀ discuter :\n${r.filter(x=>x.v==0||(x.v<1&&x.n)).map(x=>"- "+(Q[x.i].d?Q[x.i].c.join(" ou "):Q[x.i].q)).join("\n")||"- rien de bloquant"}\n\n`+D.map(([k,l])=>l+"\n"+(S.d[k]||"-")).join("\n\n"),b,"Bilan copié");return}
+ if(a=="ask"){document.getElementById("rs").innerHTML='<p>Toutes tes réponses seront effacées de ce téléphone.</p><div class="two"><button data-a="no">Annuler</button><button data-a="reset">Effacer</button></div>';return}
+ if(a=="start"){if(!P.n.trim()){document.getElementById("nom").focus();return}msg="";S.s=1}
+ if(a=="take")take(document.getElementById("rcv").value);
+ if(a=="mine"){const o=dec(document.getElementById("own").value);if(!o)msg="Ce lien est incomplet ou abîmé. Copie-le en entier.";else if(S.you&&S.you.id==o.id)msg="Ce lien contient les réponses de l'autre, pas les tiennes.";else{S.me=o;msg="";S.s=S.you?3:2}last=""}
+ if(a=="a")P.a[S.i]=v;if(a=="g")P.g[S.i]=v;
+ if(a=="back")S.i--;if(a=="next"){if(S.i==N-1)S.s=S.you?3:2;else S.i++}
+ if(a=="reset")S=fresh();draw();if(id&&id!="next")document.getElementById(id)?.focus({preventScroll:true});
+ if(a=="a"&&Q[S.i].x&&P.g[S.i]==null)document.getElementById("bet")?.scrollIntoView({block:"nearest"})});
+app.addEventListener("input",e=>{const t=e.target,P=S.me;if(t.id=="nom")P.n=t.value;if(t.id=="nn")P.k[S.i]=t.checked;if(t.id=="txt"){P.a[S.i]=t.value;document.getElementById("next").disabled=!t.value.trim()}if(t.dataset.d)S.d[t.dataset.d]=t.value;save()});
+const fromHash=()=>{if(location.hash.startsWith("#r=")){take(location.hash);try{history.replaceState(null,"",location.href.split("#")[0])}catch(e){}}};
+try{const o=JSON.parse(localStorage.getItem(K));if(o&&o.me)S=o}catch(e){}
+fromHash();draw();addEventListener("hashchange",()=>{if(location.hash.startsWith("#r=")){fromHash();draw()}});
+}
+</script></body></html>
